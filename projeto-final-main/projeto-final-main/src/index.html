@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Trem Automático | Monitoramento</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SISTEMA DE MONITORAMENTO</p>
+      <h1>Trem Automático</h1>
+    </div>
+    <div class="connection"><span id="connectionDot" class="dot offline"></span><span id="connectionText">Conectando ao Firebase…</span></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="brand-mark">TA</div>
+      <p class="side-label">PAINEL</p>
+      <button class="nav-button active" data-view="monitor">Visão geral</button>
+      <button class="nav-button" data-view="history">Histórico</button>
+      <button class="nav-button" data-view="stats">Estatísticas</button>
+      <div class="side-note">
+        <span class="small-dot"></span>
+        <span>Dois sensores digitais<br>GPIO 25 e GPIO 27</span>
+      </div>
+    </aside>
+
+    <section class="content">
+      <section id="monitorView" class="view">
+        <div class="section-heading">
+          <div><p class="eyebrow">ACOMPANHAMENTO EM TEMPO REAL</p><h2>Estado das paradas</h2></div>
+          <span class="live-pill"><span class="pulse"></span> AO VIVO</span>
+        </div>
+        <div class="sensor-grid">
+          <article class="sensor-card" id="card1">
+            <div class="card-top"><span class="sensor-icon">01</span><span class="gpio">GPIO 25</span></div>
+            <p class="sensor-name">Parada 1</p>
+            <div class="sensor-state" id="state1">Aguardando dados</div>
+            <p class="sensor-description" id="desc1">Aguardando atualização do ESP32</p>
+            <div class="card-bottom"><span>Última mudança</span><strong id="time1">—</strong></div>
+          </article>
+          <article class="sensor-card" id="card2">
+            <div class="card-top"><span class="sensor-icon">02</span><span class="gpio">GPIO 27</span></div>
+            <p class="sensor-name">Parada 2</p>
+            <div class="sensor-state" id="state2">Aguardando dados</div>
+            <p class="sensor-description" id="desc2">Aguardando atualização do ESP32</p>
+            <div class="card-bottom"><span>Última mudança</span><strong id="time2">—</strong></div>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">ATIVIDADE RECENTE</p><h3>Últimos registros</h3></div><button class="text-button" data-view="history">Ver histórico →</button></div>
+          <div id="recentList" class="event-list"><p class="empty">Nenhum evento registrado ainda.</p></div>
+        </div>
+        <div class="info-strip"><strong>Como funciona:</strong> o ESP32 envia os estados dos sensores ao Firebase. Esta página acompanha os valores em tempo real e registra cada mudança detectada.</div>
+      </section>
+
+      <section id="historyView" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">REGISTROS SALVOS NO FIREBASE</p><h2>Histórico de eventos</h2></div></div>
+        <div class="panel">
+          <div class="panel-heading"><h3>Movimentações dos sensores</h3><span id="historyCount" class="count">0 eventos</span></div>
+          <div id="historyList" class="event-list"><p class="empty">Nenhum evento registrado ainda.</p></div>
+        </div>
+      </section>
+
+      <section id="statsView" class="view hidden">
+        <div class="section-heading"><div><p class="eyebrow">RESUMO DE OPERAÇÃO</p><h2>Estatísticas</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Total de eventos</span><strong id="totalEvents">0</strong></article>
+          <article class="stat-card"><span>Detecções na Parada 1</span><strong id="total1">0</strong></article>
+          <article class="stat-card"><span>Detecções na Parada 2</span><strong id="total2">0</strong></article>
+          <article class="stat-card"><span>Último evento</span><strong id="lastEvent" class="last-event">—</strong></article>
+        </div>
+        <p class="muted">As estatísticas são calculadas a partir dos eventos gravados em <code>/historico</code> no Realtime Database.</p>
+      </section>
+    </section>
+  </main>
+  <footer>Monitoramento do Trem Automático <span>•</span> Firebase Realtime Database</footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "../../Documents/PlatformIO"
+		},
+		{
+			"name": "Sensores esp",
+			"path": "../../Documents/PlatformIO/Projects/Sensores esp"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "PlatformIO"
+	}
+}
